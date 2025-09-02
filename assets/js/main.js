@@ -3,7 +3,7 @@ const pauseButton = document.querySelector('#pauseButton');
 const resetButton = document.querySelector('#resetButton');
 let seconds = 0;
 const timerElement = document.getElementById('timer');
-let iniciado = false;
+let iniciado = 'N';
 
 function setTime() {
     esteIntervalo = setInterval(() => {
@@ -13,22 +13,27 @@ function setTime() {
 }
 
 startButton.addEventListener('click', function() {
-    if (iniciado == false) {
+    if (iniciado == 'N' || iniciado == 'P') {
         setTime();
-        iniciado = true;
+        iniciado = 'S';
     }
     timerElement.style.color = 'black';
 });
 pauseButton.addEventListener('click', function() {
     clearInterval(esteIntervalo);
-    iniciado = false;
+    iniciado = 'P';
     timerElement.style.color = 'red';
 });
 resetButton.addEventListener('click', function() {
-  seconds = 0;
-  clearInterval(esteIntervalo);
-  setTime();
-  timerElement.style.color = 'black';
+    if (iniciado == 'N') {
+        setTime();
+        iniciado = 'S';
+    }else{
+        clearInterval(esteIntervalo);
+        setTime();
+        seconds = -1;
+        timerElement.style.color = 'black';
+    }
 });
 
 function formatTime(sec) {
